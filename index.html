@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>อีแก่กินน้ำ</title>
+    <style>
+    * {
+        box-sizing:border-box
+    }
+
+    body {
+        margin: 0;
+        background: #fff8ed;
+        color: #392d38;
+        font: 16px -apple-system, BlinkMacSystemFont, sans-serif;
+        touch-action:manipulation
+    }
+
+    main {
+        max-width: 480px;
+        margin: auto;
+        padding:16px 14px 28px
+    }
+
+    h1 {
+        font-size: 28px;
+        margin:0
+    }
+
+    h2 {
+        font-size: 18px;
+        margin:0 0 8px
+    }
+
+    p {
+        line-height: 1.55;
+        margin:8px 0
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap:8px
+    }
+
+    .tag {
+        font-size: 13px;
+        color:#786576
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        background: #f0e5d7;
+        border-radius: 16px;
+        padding: 10px 3px;
+        margin: 12px 0;
+        text-align: center;
+        font-size:13px
+    }
+
+    .stats b {
+        display: block;
+        font-size: 21px;
+        color:#684d70
+    }
+
+    .panel {
+        background: white;
+        border: 1px solid #eadbd6;
+        border-radius: 20px;
+        padding: 14px;
+        margin: 10px 0;
+        box-shadow:0 3px 0 #e9dcd233
+    }
+
+    .bots {
+        display: flex;
+        gap:8px
+    }
+
+    .bot {
+        flex: 1;
+        background: #f5edf8;
+        border: 2px solid transparent;
+        border-radius: 15px;
+        padding: 10px;
+        text-align:center
+    }
+
+    .bot.active {
+        border-color:#9569aa
+    }
+
+    .face {
+        font-size:25px
+    }
+
+    .count {
+        font-size: 13px;
+        margin-top:4px
+    }
+
+    .hint {
+        font-size: 13px;
+        color:#77646d
+    }
+
+    .status {
+        min-height: 53px;
+        font-weight: 600;
+        line-height:1.55
+    }
+
+    .cards, .fan {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding:6px 2px
+    }
+
+    .card {
+        width: 49px;
+        min-height: 68px;
+        border: 1px solid #d4c7cf;
+        border-radius: 9px;
+        background: #fffdf9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-weight: 700;
+        font-size: 21px;
+        box-shadow:0 2px 2px #38253115
+    }
+
+    .red {
+        color:#c14658
+    }
+
+    .hot {
+        border: 2px solid #7b538d;
+        background:#f5ebfc
+    }
+
+    .hot small {
+        font-size:10px
+    }
+
+    .back {
+        width: 52px;
+        height: 72px;
+        min-height: 48px;
+        border: 3px solid #eee3f3;
+        border-radius: 10px;
+        background: repeating-linear-gradient(45deg, #775b8d, #775b8d 6px, #886a9d 6px, #886a9d 12px);
+        color: white;
+        font-size: 24px;
+        box-shadow: 0 2px 2px #38253122;
+        cursor: pointer;
+        transform:rotate(-3deg)
+    }
+
+    .back:nth-child(even) {
+        transform:rotate(3deg)
+    }
+
+    button {
+        font: inherit;
+        touch-action: manipulation;
+        min-height: 48px;
+        border: 0;
+        border-radius: 13px;
+        padding: 10px 14px;
+        cursor:pointer
+    }
+
+    button:focus-visible {
+        outline: 3px solid #d59942;
+        outline-offset:3px
+    }
+
+    button:disabled {
+        opacity: .55;
+        cursor:default
+    }
+
+    .primary {
+        background: #79548d;
+        color: white;
+        width: 100%;
+        font-weight: 700;
+        font-size:18px
+    }
+
+    .quiet {
+        background: #eee4f2;
+        color: #634373;
+        font-size:13px
+    }
+
+    .bar {
+        display: flex;
+        gap: 8px;
+        margin-top:12px
+    }
+
+    .bar button {
+        flex:1
+    }
+
+    .event {
+        min-height: 56px;
+        background: #fff5df;
+        border-radius: 12px;
+        padding: 10px;
+        font-size: 14px;
+        line-height:1.5
+    }
+
+    .event .cards {
+        margin-top:4px
+    }
+
+    .event .card {
+        min-height: 52px;
+        width: 39px;
+        font-size:17px
+    }
+
+    details {
+        font-size: 13px;
+        line-height:1.6
+    }
+
+    summary {
+        cursor: pointer;
+        min-height: 44px;
+        padding:12px 0
+    }
+
+    #welcome {
+        text-align: center;
+        padding:25px 16px
+    }
+
+    #welcome .face {
+        font-size:55px
+    }
+
+    #game[hidden], #welcome[hidden], #result[hidden] {
+        display:none
+    }
+
+    .result {
+        background: #ede5f5;
+        border: 2px solid #cdb5db;
+        text-align:center
+    }
+
+    #history {
+        max-height: 180px;
+        overflow:auto
+    }
+
+    #history p {
+        font-size: 13px;
+        border-bottom: 1px solid #f2e8eb;
+        padding-bottom:6px
+    }
+
+    .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0)
+    }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>อีแก่กินน้ำ ♠</h1>
+                <div class="tag">วงเล็ก ๆ ของเราสามคนค่ะ</div>
+            </div>
+            <button class="quiet" id="mute" aria-pressed="false">เสียง: เปิด</button>
+        </header>
+        <div class="stats" aria-label="สถิติ">
+            <div>
+                เล่นจบแล้ว
+                <b id="rounds">0</b>
+            </div>
+            <div>
+                ชนะ
+                <b id="wins">0</b>
+            </div>
+            <div>
+                แพ้
+                <b id="losses">0</b>
+            </div>
+        </div>
+        <p id="storage" class="hint" hidden>เบราว์เซอร์ไม่อนุญาตให้บันทึก สถิติจะอยู่แค่รอบการเปิดหน้านี้ค่ะ</p>
+        <section id="welcome" class="panel">
+            <div class="face">☀️ 🐱 🌷</div>
+            <h2>มาจั่วไพ่กันค่ะ!</h2>
+            <p>
+                คุณเล่นกับน้องมะลิและน้องปุยฝ้าย
+                <br>
+                ไพ่ 24 ใบ แจกคนละ 8 ใบค่ะ
+            </p>
+            <p>
+                ใครไพ่หมดก่อนก็รอด ใครเหลือ
+                <br>
+                แหม่มโพดำตอนจบเป็นคนแพ้ค่ะ
+            </p>
+            <button id="start" class="primary">เริ่มเล่น</button>
+        </section>
+        <div id="game" hidden>
+            <section class="panel">
+                <div class="bots">
+                    <div class="bot" id="bot1">
+                        <div class="face">(•ᴗ•) 🌷</div>
+                        <strong>น้องมะลิ</strong>
+                        <div class="count" id="count1"></div>
+                    </div>
+                    <div class="bot" id="bot2">
+                        <div class="face">(=^･^=) 🐱</div>
+                        <strong>น้องปุยฝ้าย</strong>
+                        <div class="count" id="count2"></div>
+                    </div>
+                </div>
+                <p class="hint">
+                    ทิศทาง: คุณ → มะลิ → ปุยฝ้าย → คุณ
+                    <br>
+                    จั่วจากคนถัดไปที่ยังมีไพ่ ข้ามคนที่รอดแล้วค่ะ
+                </p>
+                <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+                <div id="fan" class="fan" aria-label="ไพ่คว่ำให้เลือกจั่ว"></div>
+                <div id="event" class="event"></div>
+            </section>
+            <section id="result" class="panel result" hidden>
+                <h2 id="resultTitle"></h2>
+                <p id="resultText"></p>
+                <button class="primary" id="again">เล่นอีกตาค่ะ</button>
+            </section>
+            <section class="panel">
+                <h2 id="handTitle">ไพ่ของคุณ</h2>
+                <div class="cards" id="hand"></div>
+                <p class="hint">ไพ่บนมือนี้แสดงให้คุณดูเท่านั้น บอตสุ่มหยิบเองค่ะ</p>
+                <details id="discardDetails">
+                    <summary>คู่ที่คุณทิ้งแล้ว (หงายไพ่)</summary>
+                    <div class="cards" id="discards"></div>
+                </details>
+            </section>
+            <details class="panel">
+                <summary>ย้อนดูคู่ที่ทิ้งในตานี้</summary>
+                <div id="history"></div>
+            </details>
+        </div>
+        <p class="hint">จับคู่เลขเดียวกันได้เลย ไม่ดูสี ยกเว้นแหม่มโพดำที่จับคู่ใครไม่ได้</p>
+        <div class="bar">
+            <button id="restart" class="quiet">เริ่มใหม่</button>
+        </div>
+        <p id="restartNote" class="hint" hidden>เริ่มใหม่จะนับสถิติเฉพาะตาที่เล่นจบแล้วนะคะ</p>
+        <details>
+            <summary>กติกาสั้น ๆ ค่ะ</summary>
+            <p>ใช้ 9, 10, J, Q, K, A ครบสี่ดอก รวม 24 ใบ แจกสามคนคนละ 8 ใบ แล้วทิ้งคู่ในมืออัตโนมัติค่ะ เลขหรือหน้าเดียวกันจับคู่กันได้ทุกสี แต่ Q♠ จับคู่ใครไม่ได้เลยค่ะ</p>
+            <p>Q♥ Q♦ Q♣ จับคู่กันได้ ถ้าเหลือแหม่มธรรมดาอีกใบก็ปล่อยให้วนในวงได้ค่ะ หลังจั่วจะทิ้งคู่ทันที ใครไพ่หมดก็รอด เล่นต่อจนเหลือคนถือไพ่คนเดียว คนนั้นมี Q♠ และแพ้ค่ะ ถ้าคุณรอดก่อน นั่งดูเพื่อนเล่นจนจบตาได้เลยค่ะ</p>
+            <p>ทุกครั้งที่จั่ว บอตสุ่มเท่ากันทุกใบ ไม่แอบดูไพ่ค่ะ สถิติเก็บเฉพาะเครื่องและเบราว์เซอร์นี้ ตาที่เริ่มใหม่กลางทางไม่นับค่ะ</p>
+        </details>
+    </main>
+    <script>
+    (function() {
+        'use strict';
+        var $ = function(id) {
+                return document.getElementById(id)
+            },
+            names = ['คุณ', 'น้องมะลิ', 'น้องปุยฝ้าย'],
+            hands = [[], [], []],
+            turn = 0,
+            phase = 'idle',
+            timer = null,
+            queue = [],
+            discarded = [],
+            history = [],
+            stats = {
+                rounds: 0,
+                wins: 0,
+                losses: 0
+            },
+            muted = false,
+            audio = null;
+        try {
+            var saved = JSON.parse(localStorage.getItem('thaiOldMaid24.v1'));
+            if (saved && ['rounds', 'wins', 'losses'].every(function(k) {
+                return Number.isInteger(saved[k]) && saved[k] >= 0
+            }) && saved.rounds === saved.wins + saved.losses)
+                stats = saved
+        } catch (e) {}
+        function stat() {
+            ['rounds', 'wins', 'losses'].forEach(function(k) {
+                $(k).textContent = stats[k]
+            })
+        }
+        stat();
+        function save() {
+            try {
+                localStorage.setItem('thaiOldMaid24.v1', JSON.stringify(stats))
+            } catch (e) {
+                $('storage').hidden = false
+            }
+            stat()
+        }
+        function sound(high) {
+            if (muted || !audio)
+                return;
+            try {
+                if (audio.state === 'suspended')
+                    audio.resume();
+                var o = audio.createOscillator(),
+                    g = audio.createGain();
+                o.connect(g);
+                g.connect(audio.destination);
+                o.frequency.value = high ? 660 : 400;
+                g.gain.setValueAtTime(.035, audio.currentTime);
+                g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .13);
+                o.start();
+                o.stop(audio.currentTime + .14)
+            } catch (e) {}
+        }
+        function unlock() {
+            try {
+                if (!audio)
+                    audio = new (window.AudioContext || window.webkitAudioContext)();
+                audio.resume()
+            } catch (e) {}
+        }
+        function later(fn, ms) {
+            clearTimeout(timer);
+            timer = setTimeout(fn, ms)
+        }
+        function hot(c) {
+            return c.r === 'Q' && c.s === '♠'
+        }
+        function card(c) {
+            return '<span class="card ' + ((c.s === '♥' || c.s === '♦') ? 'red ' : '') + (hot(c) ? 'hot' : '') + '" aria-label="' + c.r + c.s + (hot(c) ? ' แหม่มโพดำ' : '') + '">' + c.r + c.s + (hot(c) ? '<small>แหม่มโพดำ</small>' : '') + '</span>'
+        }
+        function cards(cs) {
+            return cs.map(card).join('')
+        }
+        function active() {
+            return [0, 1, 2].filter(function(p) {
+                return hands[p].length > 0
+            })
+        }
+        function next(p) {
+            for (var n = 1; n <= 3; n++) {
+                var q = (p + n) % 3;
+                if (hands[q].length)
+                    return q
+            }
+            return p
+        }
+        function mix(a) {
+            for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1)),
+                    v = a[i];
+                a[i] = a[j];
+                a[j] = v
+            }
+            return a
+        }
+        function allPairs(p) {
+            var groups = {},
+                pairs = [];
+            hands[p].forEach(function(c) {
+                if (!hot(c)) {
+                    if (!groups[c.r])
+                        groups[c.r] = [];
+                    groups[c.r].push(c)
+                }
+            });
+            Object.keys(groups).forEach(function(r) {
+                while (groups[r].length >= 2) {
+                    var a = groups[r].shift(),
+                        b = groups[r].shift();
+                    hands[p] = hands[p].filter(function(c) {
+                        return c !== a && c !== b
+                    });
+                    pairs.push([a, b])
+                }
+            });
+            return pairs
+        }
+        function render() {
+            for (var p = 1; p < 3; p++) {
+                $('count' + p).textContent = hands[p].length ? hands[p].length + ' ใบ' : 'ไพ่หมดแล้ว รอดค่ะ ✓';
+                $('bot' + p).className = 'bot' + (phase === 'turn' && turn === p ? ' active' : '')
+            }
+            $('handTitle').textContent = hands[0].length ? 'ไพ่ของคุณ · ' + hands[0].length + ' ใบ' : 'คุณไพ่หมดแล้ว รอดค่ะ ✓';
+            $('hand').innerHTML = hands[0].length ? cards(hands[0]) : '<p>เก่งมากค่ะ นั่งดูเพื่อนต่อได้เลย</p>';
+            $('discards').innerHTML = cards(discarded);
+            $('fan').innerHTML = ''
+        }
+        function announce(text) {
+            $('status').textContent = text
+        }
+        function showEvent(text, cs) {
+            $('event').innerHTML = '<div>' + text + '</div>' + (cs && cs.length ? '<div class="cards">' + cards(cs) + '</div>' : '')
+        }
+        function record(p, pair) {
+            if (p === 0)
+                discarded = discarded.concat(pair);
+            history.push(names[p] + ' ทิ้ง ' + pair[0].r + pair[0].s + ' + ' + pair[1].r + pair[1].s);
+            $('history').innerHTML = history.slice().reverse().map(function(t) {
+                return '<p>' + t + '</p>'
+            }).join('');
+            showEvent(names[p] + ' ทิ้งคู่แล้วค่ะ', pair);
+            sound(true)
+        }
+        function initial() {
+            if (queue.length) {
+                var e = queue.shift();
+                record(e.p, e.pair);
+                render();
+                announce('แจกครบคนละ 8 ใบแล้ว กำลังทิ้งคู่เริ่มต้นค่ะ');
+                later(initial, 1100)
+            } else {
+                phase = 'turn';
+                if (!hands[turn].length)
+                    turn = next(turn);
+                begin()
+            }
+        }
+        function start() {
+            unlock();
+            clearTimeout(timer);
+            queue = [];
+            history = [];
+            discarded = [];
+            hands = [[], [], []];
+            $('history').innerHTML = '';
+            $('welcome').hidden = true;
+            $('game').hidden = false;
+            $('result').hidden = true;
+            $('restartNote').hidden = false;
+            var deck = [];
+            ['9', '10', 'J', 'Q', 'K', 'A'].forEach(function(r) {
+                ['♠', '♥', '♦', '♣'].forEach(function(s) {
+                    deck.push({
+                        r: r,
+                        s: s
+                    })
+                })
+            });
+            mix(deck);
+            deck.forEach(function(c, i) {
+                hands[i % 3].push(c)
+            });
+            turn = 0;
+            phase = 'deal';
+            render();
+            announce('แจกไพ่ 24 ใบ คนละ 8 ใบค่ะ');
+            showEvent('กำลังเปิดคู่เริ่มต้นของทั้งสามคนให้ดูค่ะ');
+            for (var p = 0; p < 3; p++)
+                allPairs(p).forEach(function(pair) {
+                    queue.push({
+                        p: p,
+                        pair: pair
+                    })
+                });
+            later(initial, 850)
+        }
+        function finish() {
+            phase = 'over';
+            clearTimeout(timer);
+            var loser = active()[0];
+            stats.rounds++;
+            if (loser === 0)
+                stats.losses++;
+            else
+                stats.wins++;
+            save();
+            render();
+            announce('จบตาแล้วค่ะ ' + names[loser] + ' ถือแหม่มโพดำ');
+            showEvent('ไพ่ที่เหลือตอนจบของ' + names[loser], hands[loser]);
+            $('result').hidden = false;
+            $('resultTitle').textContent = loser === 0 ? 'แหม่มโพดำอยู่กับคุณค่ะ ♠' : 'คุณรอด ชนะแล้วค่ะ! ✨';
+            $('resultText').textContent = loser === 0 ? 'ตานี้แพ้ แต่ตาหน้าลุ้นใหม่ด้วยกันนะคะ' : names[loser] + ' ถือแหม่มโพดำ ตานี้เป็นคนแพ้ค่ะ';
+            sound(loser !== 0)
+        }
+        function begin() {
+            if (active().length <= 1) {
+                finish();
+                return
+            }
+            phase = 'turn';
+            if (!hands[turn].length)
+                turn = next(turn);
+            render();
+            var t = next(turn);
+            if (turn === 0) {
+                announce('ตาคุณค่ะ แตะไพ่คว่ำของ' + names[t] + ' 1 ใบ');
+                for (var i = 0; i < hands[t].length; i++) {
+                    var b = document.createElement('button');
+                    b.className = 'back';
+                    b.textContent = '✿';
+                    b.setAttribute('aria-label', 'จั่วไพ่คว่ำใบที่ ' + (i + 1) + ' จาก' + names[t]);
+                    (function(index) {
+                        b.onclick = function() {
+                            unlock();
+                            if (phase === 'turn' && turn === 0)
+                                draw(index)
+                        }
+                    })(i);
+                    $('fan').appendChild(b)
+                }
+            } else {
+                announce('ตา' + names[turn] + ' กำลังสุ่มจั่วจาก' + names[t] + 'ค่ะ');
+                later(function() {
+                    draw(Math.floor(Math.random() * hands[t].length))
+                }, 1250)
+            }
+        }
+        function draw(index) {
+            if (phase !== 'turn')
+                return;
+            phase = 'draw';
+            var p = turn,
+                t = next(p),
+                c = hands[t].splice(index, 1)[0];
+            hands[p].push(c);
+            render();
+            sound(false);
+            announce(names[p] + ' จั่วจาก' + names[t] + 'แล้วค่ะ');
+            if (p === 0 || t === 0)
+                showEvent((p === 0 ? 'คุณจั่วได้ ' : 'ไพ่ที่' + names[p] + ' สุ่มหยิบจากคุณค่ะ'), [c]);
+            else
+                showEvent('เพื่อนจั่วไพ่คว่ำ 1 ใบ ไม่เปิดหน้าให้ใครเห็นค่ะ');
+            var partner = hands[p].find(function(v) {
+                return v !== c && !hot(v) && !hot(c) && v.r === c.r
+            });
+            later(function() {
+                if (partner) {
+                    hands[p] = hands[p].filter(function(v) {
+                        return v !== c && v !== partner
+                    });
+                    record(p, [partner, c]);
+                    render();
+                    announce(names[p] + ' ทิ้งคู่' + c.r + 'แล้วค่ะ' + (!hands[p].length ? ' ไพ่หมด รอดแล้วค่ะ' : ''));
+                    later(advance, 1200)
+                } else
+                    advance()
+            }, 900)
+        }
+        function advance() {
+            if (active().length <= 1) {
+                finish();
+                return
+            }
+            turn = next(turn);
+            begin()
+        }
+        $('start').onclick = start;
+        $('restart').onclick = start;
+        $('again').onclick = start;
+        $('mute').onclick = function() {
+            muted = !muted;
+            this.textContent = 'เสียง: ' + (muted ? 'ปิด' : 'เปิด');
+            this.setAttribute('aria-pressed', String(muted));
+            if (!muted) {
+                unlock();
+                sound(true)
+            }
+        };
+    })();
+    </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7b72d1637df14133b5a9042c2a923bdb","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
